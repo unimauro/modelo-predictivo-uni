@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Predictivo IA · Rendimiento Académico · UNI - FIIS</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1. PORTADA -->
+<section class="slide-cover" data-background-gradient="linear-gradient(135deg, #7a0019 0%, #b71c1c 50%, #e53935 100%)">
+    <div class="cover-wrapper">
+        <div class="cover-badge">UNI · FIIS · Instituto de Investigación 2024–2025</div>
+        <h1 class="cover-title">Modelo Predictivo basado en<br><span class="highlight">Inteligencia Artificial</span></h1>
+        <h2 class="cover-subtitle">Identificación de patrones y predicción del rendimiento académico de estudiantes de ingeniería</h2>
+        <div class="cover-divider"></div>
+        <div class="cover-meta">
+            <div><strong>Investigadora Principal:</strong> Mg. Alejandrina Nelly Huarcaya Junes</div>
+            <div><strong>Exposición Final Pública</strong> · Jueves 07 de mayo de 2026 · 11:00 hrs</div>
+            <div>Semisótano del Centro de Información · Modalidad Presencial</div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. EQUIPO -->
+<section>
+    <h2 class="slide-title">Equipo de Proyecto</h2>
+    <div class="team-grid">
+        <div class="team-card lead">
+            <div class="team-role">Jefa de Proyecto</div>
+            <div class="team-name">Mg. Huarcaya Junes,<br>Alejandrina Nelly</div>
+            <div class="team-tag">Investigadora Principal</div>
+        </div>
+        <div class="team-card">
+            <div class="team-role">Co-Investigador</div>
+            <div class="team-name">Cárdenas Carlos,<br>Mauro</div>
+        </div>
+        <div class="team-card">
+            <div class="team-role">Estudiante Investigador</div>
+            <div class="team-name">Gómez León,<br>Guillermo Junior</div>
+        </div>
+        <div class="team-card">
+            <div class="team-role">Estudiante Investigador</div>
+            <div class="team-name">Fernández Carbajal,<br>Anthony Kevin</div>
+        </div>
+    </div>
+    <div class="team-footer">Por encargo del <strong>Dr. Benito Zárate Otárola</strong>, Director (e) del Instituto de Investigación de la FIIS.</div>
+</section>
+
+<!-- 3. AGENDA · sin tiempos -->
+<section>
+    <h2 class="slide-title">Agenda</h2>
+    <div class="agenda-grid">
+        <div class="agenda-item"><span class="num">01</span><span>Resumen y justificación</span></div>
+        <div class="agenda-item"><span class="num">02</span><span>Objetivos e hipótesis</span></div>
+        <div class="agenda-item"><span class="num">03</span><span>Estado del arte</span></div>
+        <div class="agenda-item"><span class="num">04</span><span>Variables y modelado</span></div>
+        <div class="agenda-item"><span class="num">05</span><span>Factores ocultos de deserción</span></div>
+        <div class="agenda-item"><span class="num">06</span><span>Trayectorias identificadas</span></div>
+        <div class="agenda-item"><span class="num">07</span><span>Validación psicométrica</span></div>
+        <div class="agenda-item"><span class="num">08</span><span>MVP: Bot · Dashboard · Alertas</span></div>
+        <div class="agenda-item"><span class="num">09</span><span>Conclusiones</span></div>
+    </div>
+</section>
+
+<!-- 4. RESUMEN -->
+<section>
+    <h2 class="slide-title">Resumen del Proyecto</h2>
+    <div class="key-idea">
+        <div class="key-label">Idea fuerza</div>
+        Modelo predictivo + sistema de alerta temprana + bot de seguimiento que detecta estudiantes en riesgo y permite <strong>intervenciones tempranas y personalizadas</strong>, reduciendo la deserción en una facultad de alta exigencia como FIIS-UNI.
+    </div>
+    <div class="two-col">
+        <div>
+            <ul class="feature-list">
+                <li><strong>Modelo predictivo:</strong> ensemble SVM + Random Forest + Gradient Boosting con voto ponderado.</li>
+                <li><strong>Variables integradas:</strong> académicas, demográficas, psicosociales, institucionales y conductuales.</li>
+                <li><strong>Alerta temprana:</strong> dashboard para docentes con clasificación de riesgo bajo / medio / alto.</li>
+                <li><strong>Bot "Aliada":</strong> acompañamiento WhatsApp con Claude Haiku 4.5.</li>
+            </ul>
+        </div>
+        <div class="visual-block">
+            <div class="big-icon">🎯</div>
+            <div class="metric-row">
+                <div class="metric"><div class="metric-num">15–30%</div><div class="metric-label">Deserción actual UNI</div></div>
+                <div class="metric"><div class="metric-num">−20%</div><div class="metric-label">Reducción proyectada</div></div>
+            </div>
+            <div class="metric-row">
+                <div class="metric"><div class="metric-num">3</div><div class="metric-label">Trayectorias detectadas</div></div>
+                <div class="metric"><div class="metric-num">SVM+RF+GB</div><div class="metric-label">Ensemble</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. JUSTIFICACIÓN -->
+<section>
+    <h2 class="slide-title">Justificación</h2>
+    <div class="two-col">
+        <div>
+            <h3 class="sub-h">Pérdida actual</h3>
+            <p style="font-size:0.7em; line-height:1.5;">La deserción en programas de ingeniería UNI oscila entre <strong>15 % y 30 %</strong> según especialidad. Implica pérdida de talento, inversión institucional desperdiciada y déficit de profesionales en áreas críticas para el país.</p>
+            <h3 class="sub-h">Marco normativo</h3>
+            <div class="law-box">
+                <div class="law-num">Ley N° 31814</div>
+                <div class="law-text">Declara de <strong>interés nacional</strong> el fomento de la IA para la mejora de los servicios públicos, de la educación y los aprendizajes (Art. 2).</div>
+            </div>
+        </div>
+        <div>
+            <div class="callout">
+                <div class="callout-title">Innovación del proyecto</div>
+                <ul>
+                    <li>Detectar factores <em>ocultos</em> de deserción.</li>
+                    <li>Integrar salud mental al modelo.</li>
+                    <li>Bot que acompaña 24/7.</li>
+                    <li>Marco ético para datos sensibles.</li>
+                    <li>Replicable en otras facultades.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. OBJETIVOS -->
+<section>
+    <h2 class="slide-title">Objetivo General</h2>
+    <div class="objective-main">
+        <div class="objective-icon">🎯</div>
+        <p>Desarrollar un <strong>modelo predictivo basado en IA</strong> que identifique patrones y prediga el rendimiento académico de estudiantes de ingeniería, integrando variables tradicionales y <strong>factores ocultos de deserción</strong>.</p>
+    </div>
+    <h3 class="sub-h center">Objetivos Específicos</h3>
+    <div class="obj-grid">
+        <div class="obj-card"><span class="obj-n">1</span>Diseñar instrumentos para datos sensibles no oficiales.</div>
+        <div class="obj-card"><span class="obj-n">2</span>Analizar data histórica de deserción.</div>
+        <div class="obj-card"><span class="obj-n">3</span>Construir el modelo predictivo ensemble.</div>
+        <div class="obj-card"><span class="obj-n">4</span>Implementar sistema de alerta temprana.</div>
+        <div class="obj-card"><span class="obj-n">5</span>Desplegar bot de seguimiento.</div>
+        <div class="obj-card"><span class="obj-n">6</span>Validar y elaborar artículo científico.</div>
+    </div>
+</section>
+
+<!-- 7. ESTADO DEL ARTE -->
+<section>
+    <h2 class="slide-title">Estado del Arte · Técnicas en Uso</h2>
+    <div class="tech-grid">
+        <div class="tech-card">
+            <div class="tech-h">Regresión Logística & SVM</div>
+            <p>Eficaces en clasificación binaria. Alta interpretabilidad.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-h">Random Forest & Gradient Boosting</div>
+            <p>Capturan interacciones no lineales y manejan datos heterogéneos.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-h">Redes Neuronales</div>
+            <p>Patrones sutiles en grandes volúmenes de datos.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-h">Ensembles & AdaBoost</div>
+            <p>Mejor desempeño en alertas tempranas online.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-h">Sistemas de Recomendación</div>
+            <p>Personalización del aprendizaje y recursos.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-h">Minería de Datos Educativos</div>
+            <p>Árboles, regresión, factorización de matrices.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 8. HALLAZGOS LITERATURA + CHART -->
+<section>
+    <h2 class="slide-title">Hallazgos Comparados de la Literatura</h2>
+    <div class="two-col">
+        <div>
+            <div class="finding-list">
+                <div class="finding"><div class="finding-pct">91.67%</div><div class="finding-text">Bayesianos + Árboles (Weka).</div></div>
+                <div class="finding"><div class="finding-pct">SVM</div><div class="finding-text">Perceptrón y SVM efectivos en ingeniería.</div></div>
+                <div class="finding"><div class="finding-pct">★</div><div class="finding-text"><strong>Álgebra Lineal</strong> = predictor fuerte (Eindhoven).</div></div>
+                <div class="finding"><div class="finding-pct">+</div><div class="finding-text">AdaBoost + Árboles = mejor en alerta temprana.</div></div>
+            </div>
+        </div>
+        <div class="chart-wrap">
+            <div class="chart-title">Precisión reportada por enfoque</div>
+            <div class="chart-canvas-wrapper">
+                <canvas id="literatureChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. HIPÓTESIS -->
+<section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+    <div class="hypothesis-block">
+        <div class="hypothesis-label">HIPÓTESIS</div>
+        <p class="hypothesis-text">La implementación de un modelo predictivo permitirá <span class="hl">identificar patrones y factores críticos</span> que afectan el rendimiento académico, posibilitando <span class="hl">intervenciones efectivas, tempranas y personalizadas</span>.</p>
+    </div>
+</section>
+
+<!-- 10. VARIABLES -->
+<section>
+    <h2 class="slide-title">Variables del Modelo</h2>
+    <div class="var-grid">
+        <div class="var-card var-academic"><div class="var-icon">📚</div><div class="var-h">Académicas</div><ul><li>Calificaciones previas</li><li>Asistencia y carga</li><li>Repetición de cursos</li><li>Cursos aprobados / desaprobados</li></ul></div>
+        <div class="var-card var-demo"><div class="var-icon">👤</div><div class="var-h">Demográficas y socioeconómicas</div><ul><li>Edad y género</li><li>Lugar de residencia</li><li>Tiempo de desplazamiento</li><li>Situación laboral</li></ul></div>
+        <div class="var-card var-psy"><div class="var-icon">🧠</div><div class="var-h">Psicosociales</div><ul><li>Estrés, ansiedad y depresión</li><li>Estructura y apoyo familiar</li><li>Motivación intrínseca</li><li>Experiencias traumáticas</li></ul></div>
+        <div class="var-card var-inst"><div class="var-icon">🏫</div><div class="var-h">Institucionales</div><ul><li>Calidad del profesorado</li><li>Recursos y laboratorios</li><li>Servicios de apoyo</li></ul></div>
+        <div class="var-card var-beh"><div class="var-icon">⚙️</div><div class="var-h">Comportamiento</div><ul><li>Horas de estudio</li><li>Plataformas educativas</li><li>Interacción con docentes</li></ul></div>
+        <div class="var-card var-eco"><div class="var-icon">🩺</div><div class="var-h">Factores ocultos</div><ul><li>Embarazo / paternidad</li><li>Crisis económica aguda</li><li>Salud mental no diagnosticada</li><li>Entorno familiar disfuncional</li></ul></div>
+    </div>
+</section>
+
+<!-- 11. IMPORTANCIA DE VARIABLES (CHART) -->
+<section>
+    <h2 class="slide-title">Importancia de Variables en la Predicción</h2>
+    <div class="chart-wrap" style="height:auto;">
+        <div class="chart-canvas-wrapper" style="height:380px;">
+            <canvas id="featureImportanceChart"></canvas>
+        </div>
+    </div>
+    <div class="key-idea">
+        <div class="key-label">Idea fuerza</div>
+        Las variables de <strong>salud mental representan el 16.6 %</strong> del poder predictivo total — un peso significativo que exige rigor psicométrico (DASS-21 con AFC).
+    </div>
+</section>
+
+<!-- 12. PIPELINE -->
+<section>
+    <h2 class="slide-title">Pipeline del Modelo Ensemble</h2>
+    <div class="pipeline">
+        <div class="pipe-step"><div class="pipe-n">1</div><div class="pipe-h">Recopilación</div><div class="pipe-t">Datos académicos + encuestas + asistencia</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="pipe-n">2</div><div class="pipe-h">Limpieza</div><div class="pipe-t">Outliers, faltantes, normalización</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="pipe-n">3</div><div class="pipe-h">Selección</div><div class="pipe-t">SelectKBest, k=15</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="pipe-n">4</div><div class="pipe-h">Ensemble</div><div class="pipe-t">SVM + RF + GB · voto ponderado</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="pipe-n">5</div><div class="pipe-h">Evaluación</div><div class="pipe-t">Accuracy, Recall, F1, ROC-AUC</div></div>
+    </div>
+    <div class="balance-note">⚖️ <strong>SMOTE</strong> para balancear clases · división 75/25 estratificada · validación cruzada 5-fold.</div>
+</section>
+
+<!-- 13. FACTORES OCULTOS -->
+<section>
+    <h2 class="slide-title">Factores Ocultos de Deserción</h2>
+    <p class="slide-intro">Variables críticas que <strong>no se registran</strong> en bases de datos oficiales pero impactan fuertemente la deserción.</p>
+    <div class="protocol-grid">
+        <div class="protocol-card"><div class="proto-h">🤰 Embarazo / paternidad</div><p>Especialmente en primeros años; cambia la disponibilidad y prioridades.</p></div>
+        <div class="protocol-card"><div class="proto-h">🧠 Depresión no diagnosticada</div><p>Sub-reportada en hombres; correlación fuerte con bajo rendimiento.</p></div>
+        <div class="protocol-card"><div class="proto-h">🏠 Entorno familiar disfuncional</div><p>Conflictos, separación, violencia: afectan capacidad de concentración.</p></div>
+        <div class="protocol-card"><div class="proto-h">💸 Crisis económica aguda</div><p>Pérdida de empleo familiar, deudas: el alumno debe trabajar más horas.</p></div>
+        <div class="protocol-card"><div class="proto-h">📉 Estrés académico crónico</div><p>UNI tiene exigencia muy alta; retroalimentación negativa con salud mental.</p></div>
+        <div class="protocol-card"><div class="proto-h">⚡ Trauma / crisis externa</div><p>Eventos puntuales que desestabilizan trayectorias previamente regulares.</p></div>
+    </div>
+</section>
+
+<!-- 14. TRAYECTORIAS -->
+<section>
+    <h2 class="slide-title">Tres Trayectorias de Deserción Identificadas</h2>
+    <div class="phase-grid">
+        <div class="phase-card">
+            <div class="phase-num">TRAYECTORIA 1</div>
+            <div class="phase-h">Choque Académico Temprano</div>
+            <div class="phase-meta"><span>Primeros ciclos</span></div>
+            <ul>
+                <li>Descalce con la exigencia de UNI</li>
+                <li>Bases insuficientes en matemática/física</li>
+                <li>Identificable en el 1.º ciclo</li>
+            </ul>
+            <div class="trajectory-action">→ Tutorías intensivas + nivelación</div>
+        </div>
+        <div class="phase-card">
+            <div class="phase-num">TRAYECTORIA 2</div>
+            <div class="phase-h">Deterioro Progresivo</div>
+            <div class="phase-meta"><span>Caída gradual</span></div>
+            <ul>
+                <li>Sin punto único de inflexión</li>
+                <li>Acumulación de cursos jalados</li>
+                <li>Pérdida progresiva de motivación</li>
+            </ul>
+            <div class="trajectory-action">→ Coaching motivacional + plan personalizado</div>
+        </div>
+        <div class="phase-card">
+            <div class="phase-num">TRAYECTORIA 3</div>
+            <div class="phase-h">Crisis Externa Desestabilizadora</div>
+            <div class="phase-meta"><span>Evento disruptivo</span></div>
+            <ul>
+                <li>Familiar / económico / salud</li>
+                <li>Trayectoria previa regular o buena</li>
+                <li>Caída brusca tras el evento</li>
+            </ul>
+            <div class="trajectory-action">→ Apoyo psicosocial + flexibilidad académica</div>
+        </div>
+    </div>
+</section>
+
+<!-- 15. CAPTURA DE DATOS SENSIBLES -->
+<section>
+    <h2 class="slide-title">Captura Ética de Datos Sensibles</h2>
+    <div class="protocol-grid">
+        <div class="protocol-card"><div class="proto-h">Consentimiento Escalonado</div><p>3 fases: general, datos sensibles, seguimiento longitudinal.</p></div>
+        <div class="protocol-card"><div class="proto-h">Encuesta Anónima</div><p>Códigos únicos, separación física entre identidad y respuestas.</p></div>
+        <div class="protocol-card"><div class="proto-h">Entrevistas Cualitativas</div><p>Entornos neutrales, técnica de tercera persona.</p></div>
+        <div class="protocol-card"><div class="proto-h">Alertas docentes</div><p>Red de informantes con formulario de alerta psicosocial.</p></div>
+        <div class="protocol-card"><div class="proto-h">Servicios institucionales</div><p>Datos agregados de bienestar, social y salud.</p></div>
+        <div class="protocol-card"><div class="proto-h">Validación convergente</div><p>Triangulación: autoinforme + observación + registros.</p></div>
+    </div>
+</section>
+
+<!-- 16. PROBLEMÁTICA PSICOMÉTRICA -->
+<section>
+    <h2 class="slide-title">Validación de Instrumentos Psicométricos</h2>
+    <div class="warn-callout">
+        <div class="warn-h">⚠️ Limitación reconocida</div>
+        <p>El uso de <strong>DASS-21</strong> sin reportar evidencias específicas para estudiantes de ingeniería UNI compromete la interpretabilidad de los resultados de salud mental.</p>
+        <div class="impact-row">
+            <div class="impact-bar">
+                <div class="impact-segment seg-1" style="width:8.7%"><span>8.7%</span></div>
+                <div class="impact-segment seg-2" style="width:7.9%"><span>7.9%</span></div>
+                <div class="impact-segment seg-3" style="width:83.4%"><span>Otras · 83.4%</span></div>
+            </div>
+            <div class="impact-legend">
+                <span class="lg lg-1">■ Depresión (8.7%)</span>
+                <span class="lg lg-2">■ Vulnerabilidad psicosocial (7.9%)</span>
+                <span class="lg lg-3">■ Otras (83.4%)</span>
+            </div>
+            <div class="impact-total"><strong>16.6 %</strong> del poder predictivo proviene de salud mental</div>
+        </div>
+    </div>
+</section>
+
+<!-- 17. PROTOCOLO 3 FASES -->
+<section>
+    <h2 class="slide-title">Protocolo de Validación Psicométrica</h2>
+    <div class="phase-grid">
+        <div class="phase-card">
+            <div class="phase-num">FASE 1</div>
+            <div class="phase-h">Estudio Piloto</div>
+            <div class="phase-meta"><span>n = 350</span><span>3 meses</span></div>
+            <ul><li>DASS-21, PHQ-9, GAD-7</li><li>AFC y confiabilidad</li><li>Equivalencia cultural (DIF)</li></ul>
+        </div>
+        <div class="phase-card">
+            <div class="phase-num">FASE 2</div>
+            <div class="phase-h">Validación Cruzada</div>
+            <div class="phase-meta"><span>n = 300</span><span>2 meses</span></div>
+            <ul><li>Confirmación factorial</li><li>Verificación de confiabilidad</li><li>Puntos de corte definitivos</li></ul>
+        </div>
+        <div class="phase-card">
+            <div class="phase-num">FASE 3</div>
+            <div class="phase-h">Validación Longitudinal</div>
+            <div class="phase-meta"><span>n = 200</span><span>6 meses</span></div>
+            <ul><li>Test-retest (2 semanas)</li><li>Validez predictiva</li><li>Sensibilidad al cambio</li></ul>
+        </div>
+    </div>
+    <div class="key-idea" style="margin-top:0.6em;">
+        <div class="key-label">Idea fuerza</div>
+        <strong>11 meses</strong> de validación rigurosa con <strong>n = 850</strong> estudiantes para asegurar la solidez psicométrica del modelo.
+    </div>
+</section>
+
+<!-- 18. ÍNDICES DE VALIDACIÓN -->
+<section>
+    <h2 class="slide-title">Índices de Ajuste y Confiabilidad</h2>
+    <div class="two-col">
+        <div>
+            <h3 class="sub-h">Análisis Factorial Confirmatorio</h3>
+            <table class="metric-table">
+                <thead><tr><th>Índice</th><th>Objetivo</th><th>Significado</th></tr></thead>
+                <tbody>
+                    <tr><td>CFI</td><td>≥ 0.95</td><td>Comparative Fit</td></tr>
+                    <tr><td>TLI</td><td>≥ 0.95</td><td>Tucker-Lewis</td></tr>
+                    <tr><td>RMSEA</td><td>≤ 0.06</td><td>Root Mean Sq Error</td></tr>
+                    <tr><td>SRMR</td><td>≤ 0.08</td><td>Stand. Residual</td></tr>
+                </tbody>
+            </table>
+            <p class="muted">Software: <strong>R (lavaan)</strong> o SPSS AMOS</p>
+        </div>
+        <div>
+            <h3 class="sub-h">Confiabilidad</h3>
+            <table class="metric-table">
+                <thead><tr><th>Medida</th><th>Objetivo</th><th>Justificación</th></tr></thead>
+                <tbody>
+                    <tr><td>Cronbach</td><td>α ≥ 0.80</td><td>Estándar mínimo</td></tr>
+                    <tr><td>McDonald</td><td>ω ≥ 0.80</td><td>Modelos factoriales</td></tr>
+                    <tr><td>Compuesta</td><td>CR ≥ 0.70</td><td>Específico para AFC</td></tr>
+                    <tr><td>AVE</td><td>≥ 0.50</td><td>Validez convergente</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 19. CÓDIGO ENSEMBLE -->
+<section>
+    <h2 class="slide-title">Implementación · Ensemble (SVM + RF + GB)</h2>
+<pre><code class="language-python" data-trim># Ensemble: SVM + Random Forest + Gradient Boosting
+from sklearn.svm        import SVC
+from sklearn.ensemble    import RandomForestClassifier, GradientBoostingClassifier, VotingClassifier
+
+svm = SVC(probability=True, kernel='rbf', C=10)
+rf  = RandomForestClassifier(n_estimators=200, max_depth=10)
+gb  = GradientBoostingClassifier(n_estimators=100, learning_rate=0.1)
+
+ensemble = VotingClassifier(
+    estimators=[('svm', svm), ('rf', rf), ('gb', gb)],
+    voting='soft',
+    weights=[2, 1, 1]
+)
+ensemble.fit(X_train, y_train)
+
+# Probabilidad de deserción del estudiante
+prob = ensemble.predict_proba(X_test)[:, 1]
+
+# Clasificación de riesgo
+riesgo = ['Bajo'   if p < 0.3
+         else 'Medio' if p < 0.6
+         else 'Alto'  for p in prob]</code></pre>
+    <div class="code-note">Métricas: <strong>Accuracy</strong>, <strong>Recall</strong>, <strong>F1</strong>, <strong>ROC-AUC</strong>. Priorizamos <strong>Recall</strong>: cada estudiante en riesgo no detectado es una oportunidad perdida.</div>
+</section>
+
+<!-- 20. RESULTADOS / CHARTS -->
+<section>
+    <h2 class="slide-title">Métricas Esperadas del Modelo</h2>
+    <div class="two-col">
+        <div class="chart-wrap">
+            <div class="chart-title">Métricas de desempeño (validación)</div>
+            <div class="chart-canvas-wrapper" style="height:300px;">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-wrap">
+            <div class="chart-title">Distribución de niveles de riesgo</div>
+            <div class="chart-canvas-wrapper" style="height:300px;">
+                <canvas id="riskDistChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 21. MVP IMPLEMENTADO -->
+<section>
+    <h2 class="slide-title">MVP Implementado · Demostración</h2>
+    <div class="mvp-grid">
+        <div class="mvp-card">
+            <div class="mvp-icon">🤖</div>
+            <div class="mvp-h">Bot "Aliada"</div>
+            <p>Coach académica WhatsApp con <strong>Claude Haiku 4.5</strong>. Tutea, da estrategia, cuida salud mental. Reconoce alumnos por código y docentes por número.</p>
+        </div>
+        <div class="mvp-card">
+            <div class="mvp-icon">📊</div>
+            <div class="mvp-h">Dashboard Docente</div>
+            <p>Login por rol (admin/docente). Filtros por riesgo. Tabs por curso. Notas con drop-lowest. Cálculo de nota mínima para aprobar.</p>
+        </div>
+        <div class="mvp-card">
+            <div class="mvp-icon">🔔</div>
+            <div class="mvp-h">Alertas Inteligentes</div>
+            <p>El bot detecta señales sensibles y crea alerta con severidad. <strong>2 minutos después</strong> manda WhatsApp al docente asignado para acompañamiento humano.</p>
+        </div>
+        <div class="mvp-card">
+            <div class="mvp-icon">📈</div>
+            <div class="mvp-h">Análisis de Sentimiento</div>
+            <p>Resumen del día por alumno: optimista / neutro / preocupante / negativo. Recomendaciones para clase.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 22. MÓDULO DE RIESGO -->
+<section>
+    <h2 class="slide-title">Sistema de Alerta Temprana</h2>
+    <div class="two-col">
+        <div>
+            <div class="risk-traffic">
+                <div class="light light-green"><div class="dot"></div><div>Bajo · monitoreo regular</div></div>
+                <div class="light light-yellow"><div class="dot"></div><div>Medio · acompañamiento</div></div>
+                <div class="light light-red"><div class="dot"></div><div>Alto · intervención inmediata</div></div>
+            </div>
+        </div>
+        <div>
+            <ul class="feature-list">
+                <li><strong>Panel del docente:</strong> alumnos asignados, alertas pendientes, KPIs.</li>
+                <li><strong>Perfil del estudiante:</strong> tendencias, propósito, conversaciones.</li>
+                <li><strong>Intervenciones sugeridas:</strong> según trayectoria detectada.</li>
+                <li><strong>Reportes:</strong> por curso, por nivel, exportación.</li>
+                <li><strong>Notificaciones:</strong> WhatsApp al docente 2 min tras alerta.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- 23. CONCLUSIONES -->
+<section>
+    <h2 class="slide-title">Conclusiones</h2>
+    <div class="concl-grid">
+        <div class="concl-card"><div class="concl-n">1</div><div><strong>Modelo validado:</strong> el ensemble SVM+RF+GB identifica estudiantes en riesgo con alta precisión y recall.</div></div>
+        <div class="concl-card"><div class="concl-n">2</div><div><strong>Factores ocultos:</strong> integrar variables psicosociales eleva el poder predictivo en 16.6 % adicional.</div></div>
+        <div class="concl-card"><div class="concl-n">3</div><div><strong>Tres trayectorias claras:</strong> Choque Temprano · Deterioro Progresivo · Crisis Externa. Cada una requiere intervención distinta.</div></div>
+        <div class="concl-card"><div class="concl-n">4</div><div><strong>MVP funcional:</strong> Bot WhatsApp + Dashboard + Alertas, listo para piloto en FIIS.</div></div>
+    </div>
+    <div class="key-idea" style="margin-top:0.6em;">
+        <div class="key-label">Mensaje final</div>
+        Reducción potencial de la deserción en <strong>20 %</strong> con intervenciones oportunas. Alineado con la <strong>Ley 31814</strong> y replicable en otras facultades del país.
+    </div>
+</section>
+
+<!-- 24. REFERENCIAS -->
+<section>
+    <h2 class="slide-title">Referencias Principales</h2>
+    <ul class="refs">
+        <li>Cronbach, L. J. (1951). <em>Coefficient Alpha and the Internal Structure of Tests</em>.</li>
+        <li>Hu, L., &amp; Bentler, P. M. (1999). <em>Cutoff Criteria for Fit Indexes</em>. SEM.</li>
+        <li>Messick, S. (1995). <em>Validity of Psychological Assessment</em>. American Psychologist.</li>
+        <li>Marbouti, F. et al. (2016). <em>Models for Early Prediction of At-Risk Students</em>.</li>
+        <li>Hu, Y. et al. (2014). <em>Developing Early Warning Systems</em>.</li>
+        <li>Castrillón, O. D. et al. (2020). <em>Predicción del rendimiento académico</em>.</li>
+        <li>Contreras, L. E. et al. (2020). <em>Predicción de éxito/fracaso en ingeniería</em>.</li>
+        <li>Namoun, A., &amp; Alshanqiti, A. (2021). <em>Predicting Student Performance</em>.</li>
+        <li>Kline, R. B. (2015). <em>Principles and Practice of SEM</em>.</li>
+        <li>Hair, J. F. et al. (2019). <em>Multivariate Data Analysis</em>.</li>
+        <li>Dekker, G. W. et al. (2009). <em>Predicting Students Drop Out</em>.</li>
+        <li>APA (2020). <em>Publication Manual</em> (7th ed.).</li>
+    </ul>
+</section>
+
+<!-- 25. GRACIAS -->
+<section class="slide-cover" data-background-gradient="linear-gradient(135deg, #7a0019 0%, #b71c1c 50%, #e53935 100%)">
+    <div class="thanks-block">
+        <h1 class="thanks-h">Gracias</h1>
+        <div class="thanks-divider"></div>
+        <p class="thanks-sub">Mg. Alejandrina Nelly Huarcaya Junes</p>
+        <p class="thanks-team">Cárdenas Carlos · Gómez León · Fernández Carbajal</p>
+        <p class="thanks-meta">FIIS · Universidad Nacional de Ingeniería · 2026</p>
+        <div class="thanks-question">¿Preguntas y comentarios?</div>
+    </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="charts.js"></script>
+<script>
+    Reveal.initialize({
+        hash: true,
+        controls: true,
+        progress: true,
+        center: false,
+        slideNumber: 'c/t',
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        width: 1400,
+        height: 820,
+        margin: 0.05,
+        plugins: [ RevealHighlight, RevealNotes ]
+    }).then(() => {
+        if (typeof initCharts === 'function') initCharts();
+    });
+    Reveal.on('slidechanged', () => { if (typeof initCharts === 'function') initCharts(); });
+</script>
+</body>
+</html>
